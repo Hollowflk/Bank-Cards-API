@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - include:
+        file: db/migration/create-table-roles.yaml
+  - include:
+      file: db/migration/create-table-users.yaml
+  - include:
+      file: db/migration/create-table-card.yaml
+  - include:
+      file: db/migration/insert-users.yaml

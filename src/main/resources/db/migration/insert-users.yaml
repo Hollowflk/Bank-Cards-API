@@ -1,0 +1,42 @@
+databaseChangeLog:
+  - changeSet:
+      id: 4-insert-users
+      author: hollow
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  valueNumeric: 1
+              - column:
+                  name: full_name
+                  value: "Иванов Иван Иванович"
+              - column:
+                  name: username
+                  value: "TestIvan"
+              - column:
+                  name: password
+                  value: "$2a$12$Bx3dRVBqoUEggdxtcdzqjeca46Z/tFbYmaqtBfvSUHG79Om5tvcQ6"
+              - column:
+                  name: role_id
+                  value: "2"
+
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  valueNumeric: 2
+              - column:
+                  name: full_name
+                  value: "Кобзарев Леонид Владимирович"
+              - column:
+                  name: username
+                  value: "TestAdmin"
+              - column:
+                  name: password
+                  value: "$2a$12$opnPVMZR9ztyp.4CTUBDPeYkX9gi32WMD.3X16tLFWQPQ5fKLhsFm"
+              - column:
+                  name: role_id
+                  value: "1"
