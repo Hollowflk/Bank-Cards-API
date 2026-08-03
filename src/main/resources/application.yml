@@ -10,3 +10,12 @@ spring:
   liquibase:
     change-log: classpath:db/db.changelog-master.yaml
     enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /doc
+
+token:
+  signing:
+    secret: ${JWT_TOKEN_SEC}
+    expiration: ${JWT_TOKEN_EXP}
