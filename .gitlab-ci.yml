@@ -1,0 +1,42 @@
+stages:
+  - build
+  - test
+  - deploy
+
+cache:
+  key: $CI_COMMIT_REF_SLUG
+  paths:
+    - .m2/repository
+
+build_app:
+  image: maven:3.9-eclipse-temurin-21
+  stage: build
+  tags:
+    - bank
+  script:
+    - echo "Start build"
+    - mvn -Dmaven.repo.local=.m2/repository clean package
+  artifacts:
+    paths:
+      - target/*.jar
+    expire_in: 1 week
+
+test_app:
+  image: maven:3.9-eclipse-temurin-21
+  stage: test
+  tags:
+    - bank
+  script:
+    - echo "Start Testing"
+    - mvn -Dmaven.repo.local=.m2/repository test
+
+docker_app:
+  stage: deploy
+  image: docker:latest
+  tags:
+    - bank
+  needs:
+    - build_app
+  script:
+    - docker build -t bank_app .
+    - docker compose up -d
