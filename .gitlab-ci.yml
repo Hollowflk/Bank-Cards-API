@@ -37,6 +37,6 @@ docker_app:
     - bank
   needs:
     - build_app
+    - test_app
   script:
-    - docker build -t bank_app .
-    - docker compose up -d
+    - docker compose up -d --build
