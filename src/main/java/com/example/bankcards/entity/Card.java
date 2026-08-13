@@ -1,14 +1,19 @@
 package com.example.bankcards.entity;
 
+import com.example.bankcards.enums.CardStatus;
 import jakarta.persistence.*;
-import lombok.Getter;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "card")
+@NoArgsConstructor
+@AllArgsConstructor
 @Getter
+@Setter
+@Builder
 public class Card {
 
     @Id
@@ -26,7 +31,8 @@ public class Card {
     private LocalDateTime validPeriod;
 
     @Column(name = "status")
-    private String status;
+    @Enumerated(EnumType.STRING)
+    private CardStatus status;
 
     @Column(name = "balance")
     private BigDecimal balance;

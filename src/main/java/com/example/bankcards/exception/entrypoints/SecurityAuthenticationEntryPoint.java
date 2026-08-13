@@ -1,4 +1,4 @@
-package com.example.bankcards.exception;
+package com.example.bankcards.exception.entrypoints;
 
 import com.example.bankcards.dto.response.ErrorResponse;
 import jakarta.servlet.ServletException;

@@ -1,7 +1,8 @@
 package com.example.bankcards.controller;
 
 import com.example.bankcards.dto.request.UserLoginRequest;
-import com.example.bankcards.exception.SecurityAuthenticationEntryPoint;
+import com.example.bankcards.exception.entrypoints.SecurityAccessDeniedEntryPoint;
+import com.example.bankcards.exception.entrypoints.SecurityAuthenticationEntryPoint;
 import com.example.bankcards.security.CustomUserDetailService;
 import com.example.bankcards.security.SecurityConfig;
 import com.example.bankcards.service.JwtService;
@@ -38,6 +39,9 @@ class AuthenticationControllerTest {
 
     @MockitoBean
     private CustomUserDetailService customUserDetailService;
+
+    @MockitoBean
+    private SecurityAccessDeniedEntryPoint securityAccessDeniedEntryPoint;
 
     @MockitoBean
     private JwtService jwtService;
