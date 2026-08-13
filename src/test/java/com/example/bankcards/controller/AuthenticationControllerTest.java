@@ -25,7 +25,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@WebMvcTest({AuthenticationController.class, SecurityConfig.class, SecurityAuthenticationEntryPoint.class})
+@WebMvcTest({AuthenticationController.class, SecurityConfig.class, SecurityAuthenticationEntryPoint.class, SecurityAccessDeniedEntryPoint.class})
 class AuthenticationControllerTest {
 
     @Autowired
@@ -39,9 +39,6 @@ class AuthenticationControllerTest {
 
     @MockitoBean
     private CustomUserDetailService customUserDetailService;
-
-    @MockitoBean
-    private SecurityAccessDeniedEntryPoint securityAccessDeniedEntryPoint;
 
     @MockitoBean
     private JwtService jwtService;
