@@ -39,6 +39,7 @@ public class SecurityConfig {
                         .authenticationEntryPoint(authenticationEntryPoint)
                         .accessDeniedHandler(accessDeniedEntryPoint))
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/api/admin/**").hasRole("Admin")
                         .requestMatchers(
                                 "/api/auth/**").permitAll()
                         .requestMatchers(

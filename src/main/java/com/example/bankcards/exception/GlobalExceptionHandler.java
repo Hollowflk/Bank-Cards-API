@@ -42,4 +42,12 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
+
+    @ExceptionHandler(RoleNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handlerRoleNotFound(RoleNotFoundException exception) {
+        ErrorResponse response = new ErrorResponse("ROLE_NOT_FOUND", exception.getMessage());
+        log.info(exception.getMessage());
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+    }
 }
