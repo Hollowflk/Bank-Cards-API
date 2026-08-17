@@ -1,105 +1,359 @@
-<h1>🚀 Разработка Системы Управления Банковскими Картами</h1>
+# Bank Cards API
 
-<h2>📁 Стартовая структура</h2>
-  <p>
-    Проектная структура с директориями и описательными файлами (<code>README Controller.md</code>, <code>README Service.md</code> и т.д.) уже подготовлена.<br />
-    Все реализации нужно добавлять <strong>в соответствующие директории</strong>.
-  </p>
-  <p>
-    После завершения разработки <strong>временные README-файлы нужно удалить</strong>, чтобы они не попадали в итоговую сборку.
-  </p>
-  
-<h2>📝 Описание задачи</h2>
-  <p>Разработать backend-приложение на Java (Spring Boot) для управления банковскими картами:</p>
-  <ul>
-    <li>Создание и управление картами</li>
-    <li>Просмотр карт</li>
-    <li>Переводы между своими картами</li>
-  </ul>
+REST API для управления банковскими картами на Spring Boot.
 
-<h2>💳 Атрибуты карты</h2>
-  <ul>
-    <li>Номер карты (зашифрован, отображается маской: <code>**** **** **** 1234</code>)</li>
-    <li>Владелец</li>
-    <li>Срок действия</li>
-    <li>Статус: Активна, Заблокирована, Истек срок</li>
-    <li>Баланс</li>
-  </ul>
+## Стек
 
-<h2>🧾 Требования</h2>
+- Java 21
+- Spring Boot
+- Spring Data JPA / Hibernate
+- Spring Security
+- JWT
+- PostgreSQL
+- Liquibase
+- MapStruct
+- Lombok
+- Maven
+- Docker / Docker Compose
+- Swagger / OpenAPI
+- JUnit 5 / Mockito
 
-<h3>✅ Аутентификация и авторизация</h3>
-  <ul>
-    <li>Spring Security + JWT</li>
-    <li>Роли: <code>ADMIN</code> и <code>USER</code></li>
-  </ul>
+## Возможности
 
-<h3>✅ Возможности</h3>
-<strong>Администратор:</strong>
-  <ul>
-    <li>Создаёт, блокирует, активирует, удаляет карты</li>
-    <li>Управляет пользователями</li>
-    <li>Видит все карты</li>
-  </ul>
+### Аутентификация
+- Авторизация по username и password.
+- Выдача JWT.
+- Авторизация защищённых запросов через JWT.
+- Роли `Admin` и `User`.
 
-<strong>Пользователь:</strong>
-  <ul>
-    <li>Просматривает свои карты (поиск + пагинация)</li>
-    <li>Запрашивает блокировку карты</li>
-    <li>Делает переводы между своими картами</li>
-    <li>Смотрит баланс</li>
-  </ul>
+### Пользователи
+- Создание пользователей.
+- Назначение роли.
+- Хеширование паролей.
+- Проверка существования роли.
+- Уникальность username.
 
-<h3>✅ API</h3>
-  <ul>
-    <li>CRUD для карт</li>
-    <li>Переводы между своими картами</li>
-    <li>Фильтрация и постраничная выдача</li>
-    <li>Валидация и сообщения об ошибках</li>
-  </ul>
+### Банковские карты
+- Создание карты администратором.
+- Просмотр всех карт администратором.
+- Просмотр собственных карт.
+- Поиск карт по номеру с пагинацией.
+- Блокировка и активация карты.
+- Удаление карты.
+- Просмотр баланса.
+- Переводы между картами.
+- Автоматическая блокировка просроченных карт.
+- Маскирование номера карты в API.
 
-<h3>✅ Безопасность</h3>
-  <ul>
-    <li>Шифрование данных</li>
-    <li>Ролевой доступ</li>
-    <li>Маскирование номеров карт</li>
-  </ul>
+## Требования
 
-<h3>✅ Работа с БД</h3>
-  <ul>
-    <li>PostgreSQL или MySQL</li>
-    <li>Миграции через Liquibase (<code>src/main/resources/db/migration</code>)</li>
-  </ul>
+Для локального запуска:
 
-<h3>✅ Документация</h3>
-  <ul>
-    <li>Swagger UI / OpenAPI — <code>docs/openapi.yaml</code></li>
-    <li><code>README.md</code> с инструкцией запуска</li>
-  </ul>
+- JDK 21+
+- Maven 3.9+
+- PostgreSQL
 
-<h3>✅ Развёртывание и тестирование</h3>
-  <ul>
-    <li>Docker Compose для dev-среды</li>
-    <li>Liquibase миграции</li>
-    <li>Юнит-тесты ключевой бизнес-логики</li>
-  </ul>
+Для Docker:
 
-<h2>📊 Оценка</h2>
-  <ul>
-    <li>Соответствие требованиям</li>
-    <li>Чистота архитектуры и кода</li>
-    <li>Безопасность</li>
-    <li>Обработка ошибок</li>
-    <li>Покрытие тестами</li>
-    <li>ООП и уровни абстракции</li>
-  </ul>
+- Docker
+- Docker Compose
 
-<h2>💡 Технологии</h2>
-  <p>
-    Java 17+, Spring Boot, Spring Security, Spring Data JPA, PostgreSQL/MySQL, Liquibase, Docker, JWT, Swagger (OpenAPI)
-  </p>
+## Настройка
 
-<h2> 📤 Формат сдачи</h2>
-<p>
-Весь код и изменения принимаются только через git-репозиторий с открытым доступом к проекту. Отправка файлов в любом виде не принимается.
-  </p>
+Проверь настройки PostgreSQL в:
+
+```text
+src/main/resources/application.properties
+```
+
+или:
+
+```text
+src/main/resources/application.yml
+```
+
+Пример:
+
+```properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/bankcards
+spring.datasource.username=postgres
+spring.datasource.password=your_password
+```
+
+Не храните реальные пароли и JWT secret в Git. Для production используйте переменные окружения или secret storage.
+
+## Запуск через Maven
+
+Клонировать проект:
+
+```bash
+git clone <REPOSITORY_URL>
+cd <PROJECT_DIRECTORY>
+```
+
+Сборка:
+
+```bash
+./mvnw clean package
+```
+
+или:
+
+```bash
+mvn clean package
+```
+
+Запуск:
+
+```bash
+./mvnw spring-boot:run
+```
+
+или:
+
+```bash
+java -jar target/*.jar
+```
+
+Приложение доступно на:
+
+```text
+http://localhost:8080
+```
+
+## Запуск через Docker Compose
+
+```bash
+docker compose up -d --build
+```
+
+Проверить контейнеры:
+
+```bash
+docker compose ps
+```
+
+Логи:
+
+```bash
+docker compose logs -f
+```
+
+Остановить:
+
+```bash
+docker compose down
+```
+
+Удалить контейнеры вместе с volumes:
+
+```bash
+docker compose down -v
+```
+
+> `down -v` удаляет данные PostgreSQL, если база хранится в Docker volume.
+
+## Liquibase
+
+Миграции базы данных находятся в:
+
+```text
+src/main/resources/db/
+```
+
+Liquibase автоматически применяет ещё не выполненные changeset'ы при запуске приложения.
+
+При изменении схемы создавайте новый changeset, не изменяйте уже применённые changeset'ы.
+
+## Тесты
+
+Все тесты:
+
+```bash
+./mvnw test
+```
+
+или:
+
+```bash
+mvn test
+```
+
+Отдельный тест:
+
+```bash
+./mvnw -Dtest=CardServiceImplTest test
+```
+
+## Swagger / OpenAPI
+
+После запуска:
+
+```text
+http://localhost:8080/swagger-ui.html
+```
+
+OpenAPI:
+
+```text
+http://localhost:8080/v3/api-docs
+```
+
+### JWT в Swagger
+
+1. Выполните login через endpoint авторизации.
+2. Получите JWT.
+3. Нажмите **Authorize**.
+4. Введите JWT.
+5. Выполняйте защищённые запросы.
+
+Если используется Bearer Authentication:
+
+```text
+Bearer <JWT>
+```
+
+## Роли
+
+В приложении используются:
+
+```text
+Admin
+User
+```
+
+В Spring Security:
+
+```text
+ROLE_Admin
+ROLE_User
+```
+
+Пример ограничения:
+
+```java
+@PreAuthorize("hasRole('Admin')")
+```
+
+## Пример авторизации
+
+```http
+POST /api/auth/login
+Content-Type: application/json
+```
+
+```json
+{
+  "username": "TestAdmin",
+  "password": "passwordAdmin"
+}
+```
+
+Полученный JWT используется для защищённых endpoint'ов:
+
+```http
+Authorization: Bearer <JWT>
+```
+
+## Пример создания пользователя
+
+```http
+POST /api/admin/newUser
+Authorization: Bearer <JWT>
+Content-Type: application/json
+```
+
+```json
+{
+  "fullName": "Иванов Иван",
+  "username": "Ivanov",
+  "password": "password",
+  "roleId": 2
+}
+```
+
+Успешный ответ:
+
+```http
+201 Created
+```
+
+```json
+{
+  "id": 1,
+  "username": "Ivanov"
+}
+```
+
+## Пример работы с картами
+
+Номер карты в API возвращается в замаскированном виде:
+
+```text
+**** **** **** 4567
+```
+
+Администратор может создавать карты и просматривать все карты. Пользователь может работать только со своими картами в соответствии с правилами доступа.
+
+## Структура проекта
+
+```text
+src/
+├── main/
+│   ├── java/
+│   │   └── com/example/bankcards/
+│   │       ├── config/
+│   │       ├── controller/
+│   │       ├── dto/
+│   │       │   ├── request/
+│   │       │   └── response/
+│   │       ├── entity/
+│   │       ├── enums/
+│   │       ├── exception/
+│   │       ├── repository/
+│   │       ├── security/
+│   │       ├── service/
+│   │       └── util/
+│   └── resources/
+│       ├── db/
+│       └── application.properties
+└── test/
+    └── java/
+```
+
+## CI/CD
+
+Проект собирается через GitLab CI/CD.
+
+Основные стадии:
+
+```text
+build
+  ↓
+test
+  ↓
+deploy
+```
+
+Сборка:
+
+```bash
+mvn -Dmaven.repo.local=.m2/repository clean package
+```
+
+Тесты:
+
+```bash
+mvn -Dmaven.repo.local=.m2/repository test
+```
+
+Docker image собирается на стадии deploy.
+
+## Безопасность
+
+- Пароли хранятся только в виде хеша.
+- JWT используется для аутентификации.
+- Доступ к операциям ограничивается ролями и владельцем карты.
+- Полный номер карты не возвращается клиенту.
+- Уникальность username обеспечивается ограничением PostgreSQL.
+
