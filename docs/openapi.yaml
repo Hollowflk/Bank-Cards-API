@@ -1,1 +1,489 @@
-# Здесь будет OpenAPI описание всех доступных эндпоинтов и моделей данных.
+openapi: 3.1.0
+info:
+  title: REST API по управлению банковскими картами
+  contact:
+    name: Nikita
+    email: Hollowflk@gmail.com
+  version: '1.0'
+servers:
+  - url: http://localhost:8080
+    description: Generated server url
+security:
+  - bearerAuth: []
+tags:
+  - name: Card Controller
+    description: Контролер по управлению картами
+  - name: Authentication Controller
+    description: Контролер аутентификации
+paths:
+  /api/card/transfer:
+    post:
+      tags:
+        - Card Controller
+      summary: Перевод средств между картами.
+      operationId: transfer
+      parameters:
+        - name: from
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int32
+        - name: to
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int32
+        - name: amount
+          in: query
+          required: true
+          schema:
+            type: number
+      responses:
+        '200':
+          description: Возвращает ответ по переводу.
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/TransferResponse'
+        '400':
+          description: Вы не владелец карты
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Карта не найдена
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Недостаточно денег на счёту
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/card/newCard:
+    post:
+      tags:
+        - Card Controller
+      summary: Создание карты
+      operationId: createCard
+      parameters:
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int32
+      responses:
+        '200':
+          description: Возвращает банковскую карту
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/CardResponse'
+        '403':
+          description: Не достаточно прав.
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/card/block:
+    post:
+      tags:
+        - Card Controller
+      summary: Блокировка карты
+      operationId: blockCard
+      parameters:
+        - name: cardId
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int32
+      responses:
+        '200':
+          description: Карта заблокирована
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/CardResponse'
+        '400':
+          description: Вы не владелец карты
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/card/activate:
+    post:
+      tags:
+        - Card Controller
+      summary: Активация карты
+      operationId: activateCard
+      parameters:
+        - name: cardId
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int32
+      responses:
+        '200':
+          description: Карта активирована
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/CardResponse'
+        '400':
+          description: Вы не владелец карты
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/auth/login:
+    post:
+      tags:
+        - Authentication Controller
+      summary: Авторизация пользователя
+      operationId: login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserLoginRequest'
+        required: true
+      responses:
+        '200':
+          description: Вход выполнен.
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          description: Пользователь не найден.
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/admin/newUser:
+    post:
+      tags:
+        - admin-controller
+      summary: Создание пользователя.
+      operationId: createUser
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCreateRequest'
+        required: true
+      responses:
+        '201':
+          description: Сообщение об успешном создании
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/UserCreateResponse'
+        '404':
+          description: Роль не найдена
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/card/cards:
+    get:
+      tags:
+        - Card Controller
+      summary: Показать все банковские карты.
+      operationId: cards
+      parameters:
+        - name: pageable
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
+      responses:
+        '200':
+          description: Показывает все банковские карты
+          content:
+            application/json: {}
+  /api/card/card:
+    get:
+      tags:
+        - Card Controller
+      summary: Показывает банковские карты пользователя
+      operationId: showUserCard
+      parameters:
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: page
+          in: query
+          description: Zero-based page index (0..N)
+          required: false
+          schema:
+            type: integer
+            default: 0
+            minimum: 0
+        - name: size
+          in: query
+          description: The size of the page to be returned
+          required: false
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+        - name: sort
+          in: query
+          description: >-
+            Sorting criteria in the format: property,(asc|desc). Default sort
+            order is ascending. Multiple sort criteria are supported.
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+      responses:
+        '200':
+          description: Карты пользователя
+          content:
+            application/json: {}
+  /api/card/balance:
+    get:
+      tags:
+        - Card Controller
+      summary: Возвращает баланс карты
+      operationId: showBalance
+      parameters:
+        - name: cardId
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int32
+      responses:
+        '200':
+          description: Баланс карты
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/CardBalance'
+        '400':
+          description: Вы не владелец карты
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Карта не найдена
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/card/delete:
+    delete:
+      tags:
+        - Card Controller
+      summary: Удаление карты
+      operationId: deleteCard
+      parameters:
+        - name: cardId
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int32
+      responses:
+        '200':
+          description: Карта удалена
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/CardResponse'
+        '400':
+          description: Вы не владелец карты
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/admin/deleteUser:
+    delete:
+      tags:
+        - admin-controller
+      summary: Удаление пользователя
+      operationId: deleteUser
+      parameters:
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int32
+      responses:
+        '200':
+          description: Сообщение о удалении пользователя
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/UserDeleteResponse'
+        '404':
+          description: Пользователь не найден
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    TransferResponse:
+      type: object
+      description: Ответ при переводе между картами.
+      properties:
+        message:
+          type: string
+          description: Сообщение о переводе.
+    ErrorResponse:
+      type: object
+      description: Обычный ответ с ошибкой
+      properties:
+        error:
+          type: string
+          description: Код ошибки
+          example: '401'
+        message:
+          type: string
+          description: Описание ошибки
+          example: Вы не авторизованы.
+    CardResponse:
+      type: object
+      description: Данные карты
+      properties:
+        id:
+          type: integer
+          format: int32
+          description: id карты
+        maskedNumber:
+          type: string
+          description: Номер карты под маской
+        validPeriod:
+          type: string
+          format: date-time
+          description: Срок действия карты
+        status:
+          type: string
+          description: Статус карты
+          enum:
+            - ACTIVE
+            - BLOCK
+            - EXPIRED
+        balance:
+          type: number
+          description: Баланс карты
+    UserLoginRequest:
+      type: object
+      description: Запрос на авторизацию
+      properties:
+        username:
+          type: string
+          description: Имя пользователя
+          example: TestIvan
+          minLength: 1
+        password:
+          type: string
+          description: Пароль пользователя
+          example: passwordTest
+          maxLength: 100
+          minLength: 6
+      required:
+        - password
+        - username
+    AuthResponse:
+      type: object
+      description: Ответ в случае успешной авторизации.
+      properties:
+        jwtToken:
+          type: string
+          description: Токен для входа.
+    UserCreateRequest:
+      type: object
+      properties:
+        fullName:
+          type: string
+          description: ФИО пользователя
+          example: Иванов Иван Иванович
+          minLength: 1
+        username:
+          type: string
+          description: Username для входа
+          example: ivanov
+          minLength: 1
+        password:
+          type: string
+          description: Пароль для входа
+          example: 123qwe
+          maxLength: 100
+          minLength: 6
+        roleId:
+          type: integer
+          format: int32
+          description: Id роли.
+          example: 2
+      required:
+        - fullName
+        - roleId
+        - username
+    UserCreateResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+          description: Id пользователя
+          example: 1
+        username:
+          type: string
+          description: username пользователя
+          example: testuser
+    Pageable:
+      type: object
+      properties:
+        page:
+          type: integer
+          format: int32
+          minimum: 0
+        size:
+          type: integer
+          format: int32
+          minimum: 1
+        sort:
+          type: array
+          items:
+            type: string
+    CardBalance:
+      type: object
+      properties:
+        cardId:
+          type: integer
+          format: int32
+          description: ID карты
+          example: 1
+        balance:
+          type: string
+          description: Баланс карты
+          example: '123'
+    UserDeleteResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          description: Сообщение о удалении пользователя.
+          example: Пользователь удален.
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
