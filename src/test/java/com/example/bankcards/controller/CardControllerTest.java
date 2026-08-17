@@ -7,9 +7,9 @@ import com.example.bankcards.enums.CardStatus;
 import com.example.bankcards.exception.entrypoints.SecurityAccessDeniedEntryPoint;
 import com.example.bankcards.exception.entrypoints.SecurityAuthenticationEntryPoint;
 import com.example.bankcards.security.CustomUserDetailService;
-import com.example.bankcards.security.SecurityConfig;
+import com.example.bankcards.config.SecurityConfig;
 import com.example.bankcards.service.CardService;
-import com.example.bankcards.service.JwtService;
+import com.example.bankcards.security.JwtService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +18,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -49,6 +50,9 @@ class CardControllerTest {
 
     @MockitoBean
     private JwtService jwtService;
+
+    @MockitoBean
+    private PasswordEncoder passwordEncoder;
 
     @Test
     @WithMockUser(username = "TestAdmin", roles = "Admin")

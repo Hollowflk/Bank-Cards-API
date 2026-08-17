@@ -1,9 +1,0 @@
-databaseChangeLog:
-  - changeSet:
-      id: 5-add-card-id-autoincrement
-      author: hollow
-      changes:
-        - addAutoIncrement:
-            tableName: card
-            columnName: id
-            columnDataType: bigint

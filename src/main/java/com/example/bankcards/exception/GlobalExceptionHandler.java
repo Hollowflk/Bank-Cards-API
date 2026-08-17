@@ -50,4 +50,12 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
     }
+
+    @ExceptionHandler(UsernameAlreadyExistException.class)
+    public ResponseEntity<ErrorResponse> handlerUsernameExist(UsernameAlreadyExistException exception) {
+        ErrorResponse response = new ErrorResponse("USERNAME_EXIST", exception.getMessage());
+        log.info(exception.getMessage());
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
+    }
 }

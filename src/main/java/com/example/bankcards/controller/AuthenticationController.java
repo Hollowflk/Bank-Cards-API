@@ -3,7 +3,7 @@ package com.example.bankcards.controller;
 import com.example.bankcards.dto.request.UserLoginRequest;
 import com.example.bankcards.dto.response.AuthResponse;
 import com.example.bankcards.dto.response.ErrorResponse;
-import com.example.bankcards.service.JwtService;
+import com.example.bankcards.security.JwtService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;

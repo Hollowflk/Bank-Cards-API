@@ -6,14 +6,15 @@ import com.example.bankcards.dto.response.UserDeleteResponse;
 import com.example.bankcards.exception.entrypoints.SecurityAccessDeniedEntryPoint;
 import com.example.bankcards.exception.entrypoints.SecurityAuthenticationEntryPoint;
 import com.example.bankcards.security.CustomUserDetailService;
-import com.example.bankcards.security.SecurityConfig;
-import com.example.bankcards.service.JwtService;
+import com.example.bankcards.config.SecurityConfig;
+import com.example.bankcards.security.JwtService;
 import com.example.bankcards.service.UserService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -42,6 +43,9 @@ class AdminControllerTest {
 
     @MockitoBean
     private JwtService jwtService;
+
+    @MockitoBean
+    private PasswordEncoder passwordEncoder;
 
     @MockitoBean
     private UserService userService;

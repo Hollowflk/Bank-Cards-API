@@ -7,9 +7,6 @@ databaseChangeLog:
             tableName: users
             columns:
               - column:
-                  name: id
-                  valueNumeric: 1
-              - column:
                   name: full_name
                   value: "Иванов Иван Иванович"
               - column:
@@ -25,9 +22,6 @@ databaseChangeLog:
         - insert:
             tableName: users
             columns:
-              - column:
-                  name: id
-                  valueNumeric: 2
               - column:
                   name: full_name
                   value: "Кобзарев Леонид Владимирович"
